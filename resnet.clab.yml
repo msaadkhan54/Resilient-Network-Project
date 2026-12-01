@@ -1,0 +1,141 @@
+# Resilient Enterprise Network — containerlab topology
+# Deploy:   sudo ./scripts/deploy.sh      (builds images, then `containerlab deploy`)
+# Destroy:  sudo containerlab destroy -t resnet.clab.yml --cleanup
+name: resnet
+
+mgmt:
+  network: resnet-mgmt
+  ipv4-subnet: 172.20.20.0/24
+
+topology:
+  defaults:
+    env:
+      TZ: UTC
+
+  nodes:
+    # ---------------- Access pair (VRRP first-hop redundancy) ----------------
+    acc1:
+      kind: linux
+      image: resnet-frr:latest
+      binds:
+        - node-scripts:/opt/resnet:ro
+        - configs/daemons:/etc/frr/daemons
+        - configs/vtysh.conf:/etc/frr/vtysh.conf
+        - configs/acc1/frr.conf:/etc/frr/frr.conf
+        - configs/acc1/keepalived.conf:/etc/keepalived/keepalived.conf
+      exec:
+        - sh /opt/resnet/router-init.sh
+        - sh /opt/resnet/vrrp-macvlan.sh eth1 10 10.10.10.1/24
+
+    acc2:
+      kind: linux
+      image: resnet-frr:latest
+      binds:
+        - node-scripts:/opt/resnet:ro
+        - configs/daemons:/etc/frr/daemons
+        - configs/vtysh.conf:/etc/frr/vtysh.conf
+        - configs/acc2/frr.conf:/etc/frr/frr.conf
+        - configs/acc2/keepalived.conf:/etc/keepalived/keepalived.conf
+      exec:
+        - sh /opt/resnet/router-init.sh
+        - sh /opt/resnet/vrrp-macvlan.sh eth1 10 10.10.10.1/24
+
+    # ---------------- Dual-homed OSPF core ----------------
+    core1:
+      kind: linux
+      image: resnet-frr:latest
+      binds:
+        - node-scripts:/opt/resnet:ro
+        - configs/daemons:/etc/frr/daemons
+        - configs/vtysh.conf:/etc/frr/vtysh.conf
+        - configs/core1/frr.conf:/etc/frr/frr.conf
+      exec:
+        - sh /opt/resnet/router-init.sh
+
+    core2:
+      kind: linux
+      image: resnet-frr:latest
+      binds:
+        - node-scripts:/opt/resnet:ro
+        - configs/daemons:/etc/frr/daemons
+        - configs/vtysh.conf:/etc/frr/vtysh.conf
+        - configs/core2/frr.conf:/etc/frr/frr.conf
+      exec:
+        - sh /opt/resnet/router-init.sh
+
+    # ---------------- Sites ----------------
+    dc1:
+      kind: linux
+      image: resnet-frr:latest
+      binds:
+        - node-scripts:/opt/resnet:ro
+        - configs/daemons:/etc/frr/daemons
+        - configs/vtysh.conf:/etc/frr/vtysh.conf
+        - configs/dc1/frr.conf:/etc/frr/frr.conf
+      exec:
+        - sh /opt/resnet/router-init.sh
+
+    dr1:
+      kind: linux
+      image: resnet-frr:latest
+      binds:
+        - node-scripts:/opt/resnet:ro
+        - configs/daemons:/etc/frr/daemons
+        - configs/vtysh.conf:/etc/frr/vtysh.conf
+        - configs/dr1/frr.conf:/etc/frr/frr.conf
+      exec:
+        - sh /opt/resnet/router-init.sh
+
+    # ---------------- End systems ----------------
+    sw:
+      kind: linux
+      image: resnet-host:latest
+      binds:
+        - node-scripts:/opt/resnet:ro
+      exec:
+        - sh /opt/resnet/switch-init.sh eth1 eth2 eth3
+
+    h1:
+      kind: linux
+      image: resnet-host:latest
+      binds:
+        - node-scripts:/opt/resnet:ro
+      exec:
+        - sh /opt/resnet/host-init.sh 10.10.10.100/24 10.10.10.1
+
+    srv1:
+      kind: linux
+      image: resnet-host:latest
+      binds:
+        - node-scripts:/opt/resnet:ro
+      exec:
+        - sh /opt/resnet/server-init.sh PRIMARY-DC 10.20.20.10/24 10.20.20.1
+
+    srv2:
+      kind: linux
+      image: resnet-host:latest
+      binds:
+        - node-scripts:/opt/resnet:ro
+      exec:
+        - sh /opt/resnet/server-init.sh DR-SITE 10.30.30.10/24 10.30.30.1
+
+  links:
+    # user LAN (through the L2 switch)
+    - endpoints: ["sw:eth1", "h1:eth1"]
+    - endpoints: ["sw:eth2", "acc1:eth1"]
+    - endpoints: ["sw:eth3", "acc2:eth1"]
+    # access <-> core (full mesh = dual-homing)
+    - endpoints: ["acc1:eth2", "core1:eth1"]
+    - endpoints: ["acc1:eth3", "core2:eth1"]
+    - endpoints: ["acc2:eth2", "core1:eth2"]
+    - endpoints: ["acc2:eth3", "core2:eth2"]
+    # core <-> sites
+    - endpoints: ["core1:eth3", "dc1:eth1"]
+    - endpoints: ["core2:eth3", "dc1:eth2"]
+    - endpoints: ["core1:eth4", "dr1:eth1"]
+    - endpoints: ["core2:eth4", "dr1:eth2"]
+    # core interconnect
+    - endpoints: ["core1:eth5", "core2:eth5"]
+    # site LANs
+    - endpoints: ["dc1:eth3", "srv1:eth1"]
+    - endpoints: ["dr1:eth3", "srv2:eth1"]

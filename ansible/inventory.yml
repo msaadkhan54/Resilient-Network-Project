@@ -1,0 +1,14 @@
+# Ansible inventory for configuration backup of the containerlab routers.
+# Uses the docker connection plugin (no SSH / Python needed in the routers).
+all:
+  children:
+    routers:
+      hosts:
+        acc1:  {ansible_host: clab-resnet-acc1}
+        acc2:  {ansible_host: clab-resnet-acc2}
+        core1: {ansible_host: clab-resnet-core1}
+        core2: {ansible_host: clab-resnet-core2}
+        dc1:   {ansible_host: clab-resnet-dc1}
+        dr1:   {ansible_host: clab-resnet-dr1}
+      vars:
+        ansible_connection: community.docker.docker

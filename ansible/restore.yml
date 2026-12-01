@@ -1,0 +1,9 @@
+# Restore a backup made by backup.yml:  ansible-playbook -i inventory.yml restore.yml -e src=../backups/<stamp>
+- name: Restore FRR configuration from backup
+  hosts: routers
+  gather_facts: false
+  tasks:
+    - name: Copy saved config into the router
+      ansible.builtin.raw: "cat > /tmp/restore.conf <<'CFG'\n{{ lookup('file', src + '/' + inventory_hostname + '.conf') }}\nCFG"
+    - name: Apply it with frr-reload (only the differences are pushed)
+      ansible.builtin.raw: /usr/lib/frr/frr-reload.py --reload /tmp/restore.conf

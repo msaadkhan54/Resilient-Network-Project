@@ -1,0 +1,558 @@
+{
+  "name": "resnet",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "resnet-mgmt",
+        "bridge": "br-56883aed3e60",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "external-access": true,
+        "ipam": {
+          "provider": "containerlab"
+        }
+      }
+    }
+  },
+  "ssh-pub-keys": [],
+  "nodes": {
+    "acc1": {
+      "index": "0",
+      "shortname": "acc1",
+      "longname": "clab-resnet-acc1",
+      "fqdn": "acc1.resnet.io",
+      "group": "",
+      "labdir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/acc1",
+      "kind": "linux",
+      "image": "resnet-frr:latest",
+      "mgmt-net": "resnet-mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.2",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-56883aed3e60",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/acc1",
+        "clab-node-longname": "clab-resnet-acc1",
+        "clab-node-name": "acc1",
+        "clab-node-type": "",
+        "clab-owner": "saad",
+        "clab-topo-file": "/home/saad/Resilient-Network-Project/resilient-network/resnet.clab.yml",
+        "containerlab": "resnet"
+      },
+      "port-bindings": [
+      ]
+    },
+    "acc2": {
+      "index": "1",
+      "shortname": "acc2",
+      "longname": "clab-resnet-acc2",
+      "fqdn": "acc2.resnet.io",
+      "group": "",
+      "labdir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/acc2",
+      "kind": "linux",
+      "image": "resnet-frr:latest",
+      "mgmt-net": "resnet-mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.3",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-56883aed3e60",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/acc2",
+        "clab-node-longname": "clab-resnet-acc2",
+        "clab-node-name": "acc2",
+        "clab-node-type": "",
+        "clab-owner": "saad",
+        "clab-topo-file": "/home/saad/Resilient-Network-Project/resilient-network/resnet.clab.yml",
+        "containerlab": "resnet"
+      },
+      "port-bindings": [
+      ]
+    },
+    "core1": {
+      "index": "2",
+      "shortname": "core1",
+      "longname": "clab-resnet-core1",
+      "fqdn": "core1.resnet.io",
+      "group": "",
+      "labdir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/core1",
+      "kind": "linux",
+      "image": "resnet-frr:latest",
+      "mgmt-net": "resnet-mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.8",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-56883aed3e60",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/core1",
+        "clab-node-longname": "clab-resnet-core1",
+        "clab-node-name": "core1",
+        "clab-node-type": "",
+        "clab-owner": "saad",
+        "clab-topo-file": "/home/saad/Resilient-Network-Project/resilient-network/resnet.clab.yml",
+        "containerlab": "resnet"
+      },
+      "port-bindings": [
+      ]
+    },
+    "core2": {
+      "index": "3",
+      "shortname": "core2",
+      "longname": "clab-resnet-core2",
+      "fqdn": "core2.resnet.io",
+      "group": "",
+      "labdir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/core2",
+      "kind": "linux",
+      "image": "resnet-frr:latest",
+      "mgmt-net": "resnet-mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.4",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-56883aed3e60",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/core2",
+        "clab-node-longname": "clab-resnet-core2",
+        "clab-node-name": "core2",
+        "clab-node-type": "",
+        "clab-owner": "saad",
+        "clab-topo-file": "/home/saad/Resilient-Network-Project/resilient-network/resnet.clab.yml",
+        "containerlab": "resnet"
+      },
+      "port-bindings": [
+      ]
+    },
+    "dc1": {
+      "index": "4",
+      "shortname": "dc1",
+      "longname": "clab-resnet-dc1",
+      "fqdn": "dc1.resnet.io",
+      "group": "",
+      "labdir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/dc1",
+      "kind": "linux",
+      "image": "resnet-frr:latest",
+      "mgmt-net": "resnet-mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.5",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-56883aed3e60",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/dc1",
+        "clab-node-longname": "clab-resnet-dc1",
+        "clab-node-name": "dc1",
+        "clab-node-type": "",
+        "clab-owner": "saad",
+        "clab-topo-file": "/home/saad/Resilient-Network-Project/resilient-network/resnet.clab.yml",
+        "containerlab": "resnet"
+      },
+      "port-bindings": [
+      ]
+    },
+    "dr1": {
+      "index": "5",
+      "shortname": "dr1",
+      "longname": "clab-resnet-dr1",
+      "fqdn": "dr1.resnet.io",
+      "group": "",
+      "labdir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/dr1",
+      "kind": "linux",
+      "image": "resnet-frr:latest",
+      "mgmt-net": "resnet-mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.9",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-56883aed3e60",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/dr1",
+        "clab-node-longname": "clab-resnet-dr1",
+        "clab-node-name": "dr1",
+        "clab-node-type": "",
+        "clab-owner": "saad",
+        "clab-topo-file": "/home/saad/Resilient-Network-Project/resilient-network/resnet.clab.yml",
+        "containerlab": "resnet"
+      },
+      "port-bindings": [
+      ]
+    },
+    "h1": {
+      "index": "6",
+      "shortname": "h1",
+      "longname": "clab-resnet-h1",
+      "fqdn": "h1.resnet.io",
+      "group": "",
+      "labdir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/h1",
+      "kind": "linux",
+      "image": "resnet-host:latest",
+      "mgmt-net": "resnet-mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.10",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-56883aed3e60",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/h1",
+        "clab-node-longname": "clab-resnet-h1",
+        "clab-node-name": "h1",
+        "clab-node-type": "",
+        "clab-owner": "saad",
+        "clab-topo-file": "/home/saad/Resilient-Network-Project/resilient-network/resnet.clab.yml",
+        "containerlab": "resnet"
+      },
+      "port-bindings": [
+      ]
+    },
+    "srv1": {
+      "index": "7",
+      "shortname": "srv1",
+      "longname": "clab-resnet-srv1",
+      "fqdn": "srv1.resnet.io",
+      "group": "",
+      "labdir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/srv1",
+      "kind": "linux",
+      "image": "resnet-host:latest",
+      "mgmt-net": "resnet-mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.6",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-56883aed3e60",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/srv1",
+        "clab-node-longname": "clab-resnet-srv1",
+        "clab-node-name": "srv1",
+        "clab-node-type": "",
+        "clab-owner": "saad",
+        "clab-topo-file": "/home/saad/Resilient-Network-Project/resilient-network/resnet.clab.yml",
+        "containerlab": "resnet"
+      },
+      "port-bindings": [
+      ]
+    },
+    "srv2": {
+      "index": "8",
+      "shortname": "srv2",
+      "longname": "clab-resnet-srv2",
+      "fqdn": "srv2.resnet.io",
+      "group": "",
+      "labdir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/srv2",
+      "kind": "linux",
+      "image": "resnet-host:latest",
+      "mgmt-net": "resnet-mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.11",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-56883aed3e60",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/srv2",
+        "clab-node-longname": "clab-resnet-srv2",
+        "clab-node-name": "srv2",
+        "clab-node-type": "",
+        "clab-owner": "saad",
+        "clab-topo-file": "/home/saad/Resilient-Network-Project/resilient-network/resnet.clab.yml",
+        "containerlab": "resnet"
+      },
+      "port-bindings": [
+      ]
+    },
+    "sw": {
+      "index": "9",
+      "shortname": "sw",
+      "longname": "clab-resnet-sw",
+      "fqdn": "sw.resnet.io",
+      "group": "",
+      "labdir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/sw",
+      "kind": "linux",
+      "image": "resnet-host:latest",
+      "mgmt-net": "resnet-mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.7",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-56883aed3e60",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saad/Resilient-Network-Project/resilient-network/clab-resnet/sw",
+        "clab-node-longname": "clab-resnet-sw",
+        "clab-node-name": "sw",
+        "clab-node-type": "",
+        "clab-owner": "saad",
+        "clab-topo-file": "/home/saad/Resilient-Network-Project/resilient-network/resnet.clab.yml",
+        "containerlab": "resnet"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "sw",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:78:43:13",
+          "peer": "z"
+        },
+        "z": {
+          "node": "h1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:1d:17:a2",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "sw",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:dd:f0:35",
+          "peer": "z"
+        },
+        "z": {
+          "node": "acc1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:51:33:62",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "sw",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:2b:f7:75",
+          "peer": "z"
+        },
+        "z": {
+          "node": "acc2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:16:2f:a1",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "acc1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:73:1d:7c",
+          "peer": "z"
+        },
+        "z": {
+          "node": "core1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:70:68:df",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "acc1",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:c7:a9:7e",
+          "peer": "z"
+        },
+        "z": {
+          "node": "core2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:3b:14:6f",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "acc2",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:a2:ac:9d",
+          "peer": "z"
+        },
+        "z": {
+          "node": "core1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:eb:0a:77",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "acc2",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:13:d0:ff",
+          "peer": "z"
+        },
+        "z": {
+          "node": "core2",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:42:17:55",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core1",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:07:f9:77",
+          "peer": "z"
+        },
+        "z": {
+          "node": "dc1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:fb:8c:8f",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core2",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:e1:59:64",
+          "peer": "z"
+        },
+        "z": {
+          "node": "dc1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:0b:32:15",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core1",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:6c:7e:cd",
+          "peer": "z"
+        },
+        "z": {
+          "node": "dr1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:34:11:ec",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core2",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:b6:bc:82",
+          "peer": "z"
+        },
+        "z": {
+          "node": "dr1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:69:c6:42",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core1",
+          "interface": "eth5",
+          "mac": "aa:c1:ab:6a:ec:38",
+          "peer": "z"
+        },
+        "z": {
+          "node": "core2",
+          "interface": "eth5",
+          "mac": "aa:c1:ab:c5:3e:4f",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "dc1",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:ab:e5:b6",
+          "peer": "z"
+        },
+        "z": {
+          "node": "srv1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:ec:ee:3c",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "dr1",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:78:5a:2a",
+          "peer": "z"
+        },
+        "z": {
+          "node": "srv2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:cc:7b:c4",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}
