@@ -1,9 +1,13 @@
-
 # Architecture Diagram & IPv4 Addressing Plan
-**Course:** CS3001 — Computer Networks (Fall 2026) — FAST-NUCES Karachi  
+
+**Course:** CS3001 — Computer Networks (Fall 2026) — FAST-NUCES Karachi
+
 **Group Members:** Muhammad Fazeel (24K-1020), Muhammad Saad Khan (24K-0680), Fahad Zuberi (24K-0717)
 
+---
+
 ## 1. Network Topology Diagram
+
 ```text
                        +-------------------+
                        |   Client Host     |
@@ -41,8 +45,9 @@
    | Primary App Server|  === rsync (2s) ===>  |  DR App Server    |
    | srv1 (10.20.20.10)|                       | srv2 (10.30.30.10)|
    +-------------------+                       +-------------------+
+```
 
-   ## 2. Device Inventory & Loopbacks
+## 2. Device Inventory & Loopbacks
 
 | Device | Container | Role | Loopback / Router ID |
 |---|---|---|---|
